@@ -151,12 +151,28 @@ namespace jpp
         return value;
     }
     //////////////////////////////////////////////////////////////////////////
-    void object::set_( const char * _key, json_t * _value )
+    jpp_bool_t object::set( const char * _key, const char * _value, size_type _value_size )
+    {
+        json_t * j = json_stringn( _value, _value_size );
+
+        return this->set_( _key, j );
+    }
+    //////////////////////////////////////////////////////////////////////////
+    jpp_bool_t object::setn( const char * _key, size_type _key_size, const char * _value, size_type _value_size )
+    {
+        json_t * j = json_stringn( _value, _value_size );
+
+        return this->setn_( _key, _key_size, j );
+    }
+    //////////////////////////////////////////////////////////////////////////
+    jpp_bool_t object::set_( const char * _key, json_t * _value )
     {
         JPP_ASSERT( m_object != nullptr );
         JPP_ASSERT( json_is_object( m_object ) == true );
 
-        json_object_set_new( m_object, _key, _value );
+        int result = json_object_set_new( m_object, _key, _value );
+
+        return result == 0;
     }
     //////////////////////////////////////////////////////////////////////////
     jpp_bool_t object::setn_( const char * _key, size_type _key_size, json_t * _value )

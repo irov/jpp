@@ -110,20 +110,22 @@ namespace jpp
 
     public:
         template<class T>
-        void set( const char * _key, const T & _value )
+        jpp_bool_t set( const char * _key, const T & _value )
         {
             json_t * j = jpp::cast_object_internal()(_value);
 
-            this->set_( _key, j );
+            return this->set_( _key, j );
         }
 
         template<class K, class T, typename std::enable_if<jpp::mpl::has_c_str<K>::value, T>::type * = nullptr>
-        void set( const K & _key, const T & _value )
+        jpp_bool_t set( const K & _key, const T & _value )
         {
             const char * key_str = _key.c_str();
 
-            this->set( key_str, _value );
+            return this->set( key_str, _value );
         }
+
+        jpp_bool_t set( const char * _key, const char * _value, size_type _value_size );
 
         template<class T>
         jpp_bool_t setn( const char * _key, size_type _key_size, const T & _value )
@@ -132,6 +134,8 @@ namespace jpp
 
             return this->setn_( _key, _key_size, j );
         }
+
+        jpp_bool_t setn( const char * _key, size_type _key_size, const char * _value, size_type _value_size );
 
     public:
         template<class T>
@@ -217,7 +221,7 @@ namespace jpp
         }
 
     protected:
-        void set_( const char * _key, json_t * _value );
+        jpp_bool_t set_( const char * _key, json_t * _value );
         jpp_bool_t setn_( const char * _key, size_type _key_size, json_t * _value );
         json_t * get_( const char * _key ) const;
     };
