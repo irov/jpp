@@ -4,11 +4,27 @@
 #include "jpp/object.hpp"
 #include "jpp/array.hpp"
 #include "jpp/assert.hpp"
+#include "jpp/check.hpp"
 
 #include "jansson.h"
 
 namespace jpp
 {
+    //////////////////////////////////////////////////////////////////////////
+    namespace detail
+    {
+        //////////////////////////////////////////////////////////////////////////
+        template<class T>
+        static void cast_integer( json_t * _j, T * const _value )
+        {
+            JPP_ASSERT( jpp::check_object_internal()( _j, _value ) == true );
+
+            json_int_t integer = json_integer_value( _j );
+
+            *_value = static_cast<T>(integer);
+        }
+        //////////////////////////////////////////////////////////////////////////
+    }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp::base * _value ) const
     {
@@ -31,7 +47,7 @@ namespace jpp
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_bool_t * _value ) const
     {
-        JPP_ASSERT( json_is_boolean( _j ) == true || (json_is_number( _j ) == true && (json_integer_value( _j ) == 1 || json_integer_value( _j ) == 0)) );
+        JPP_ASSERT( jpp::check_object_internal()( _j, _value ) == true );
 
         if( json_is_boolean( _j ) == true )
         {
@@ -49,146 +65,42 @@ namespace jpp
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_int8_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_int8_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_int8_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_uint8_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_uint8_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_uint8_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_int16_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_int16_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_int16_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_uint16_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_uint16_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_uint16_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_int32_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_int32_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_int32_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_uint32_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_uint32_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_uint32_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_int64_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_int64_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_int64_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_uint64_t * _value ) const
     {
-        JPP_ASSERT( json_is_number( _j ) == true );
-
-        if( json_is_integer( _j ) == true )
-        {
-            json_int_t integer = json_integer_value( _j );
-
-            *_value = (jpp_uint64_t)integer;
-        }
-        else
-        {
-            double real = json_real_value( _j );
-
-            *_value = (jpp_uint64_t)real;
-        }
+        detail::cast_integer( _j, _value );
     }
     //////////////////////////////////////////////////////////////////////////
     void cast_object_internal::operator()( json_t * _j, jpp_float_t * _value ) const
