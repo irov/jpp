@@ -253,6 +253,38 @@ static jpp::jpp_bool_t jpp_test_merge_copy_fail_cleanup()
     return musage == begin_musage;
 }
 //////////////////////////////////////////////////////////////////////////
+static jpp::jpp_bool_t jpp_test_merge_self_reference()
+{
+    jpp::object target = jpp::make_object();
+    jpp::object source = jpp::make_object();
+
+    source.set( "self", target );
+
+    if( jpp::merge( target, source, false, false, jpp::merge_mode_e::existing ) == false )
+    {
+        return false;
+    }
+
+    if( jpp::merge( target, source, false, false, jpp::merge_mode_e::missing ) == true )
+    {
+        return false;
+    }
+
+    target.set( "self", 1 );
+
+    if( jpp::merge( target, source, false, false, jpp::merge_mode_e::missing ) == false )
+    {
+        return false;
+    }
+
+    if( jpp::merge( target, source, false, false, jpp::merge_mode_e::existing ) == true )
+    {
+        return false;
+    }
+
+    return true;
+}
+//////////////////////////////////////////////////////////////////////////
 static jpp::jpp_bool_t jpp_test_comparison()
 {
     jpp::object value = jpp::make_integer( 1 );
@@ -527,6 +559,12 @@ int main(int argc, char* argv[])
     if( jpp_test_merge_copy_fail_cleanup() == false )
     {
         fprintf( stderr, "jpp_test_merge_copy_fail_cleanup failed\n" );
+        return EXIT_FAILURE;
+    }
+
+    if( jpp_test_merge_self_reference() == false )
+    {
+        fprintf( stderr, "jpp_test_merge_self_reference failed\n" );
         return EXIT_FAILURE;
     }
 

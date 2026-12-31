@@ -19,12 +19,12 @@ namespace jpp
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp::object * ) const
     {
-        return json_is_object( _j ) == true;
+        return json_is_object( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp::array * ) const
     {
-        return json_is_array( _j ) == true;
+        return json_is_array( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_bool_t * ) const
@@ -34,57 +34,57 @@ namespace jpp
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_int8_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_uint8_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_int16_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_uint16_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_int32_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_uint32_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_int64_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_uint64_t * ) const
     {
-        return json_is_integer( _j ) == true;
+        return json_is_integer( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_float_t * ) const
     {
-        return json_is_number( _j ) == true;
+        return json_is_number( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, jpp_double_t * ) const
     {
-        return json_is_number( _j ) == true;
+        return json_is_number( _j );
     }
     //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, const char ** ) const
     {
-        return json_is_string( _j ) == true;
+        return json_is_string( _j );
     }
     //////////////////////////////////////////////////////////////////////////
 }

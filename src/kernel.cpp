@@ -292,7 +292,7 @@ namespace jpp
         return true;
     }
     //////////////////////////////////////////////////////////////////////////
-    static int __json_object_update( json_t * _object, json_t * _other, jpp_bool_t _recursive )
+    static int __json_object_update( json_t * _object, json_t * _other, jpp_bool_t _recursive, merge_mode_e _mode )
     {
         const char * key;
         size_t key_size;
@@ -300,11 +300,21 @@ namespace jpp
 
         json_object_keylen_foreach( _other, key, key_size, value )
         {
-            json_t * j = ::json_object_getn( _object, key, key_size );
+            json_t * current = ::json_object_getn( _object, key, key_size );
 
-            if( json_is_object( j ) && json_is_object( value ) && _recursive == true )
+            if( _mode == merge_mode_e::existing && current == nullptr )
             {
-                if( __json_object_update( j, value, _recursive ) == -1 )
+                continue;
+            }
+
+            if( _mode == merge_mode_e::missing && current != nullptr )
+            {
+                continue;
+            }
+
+            if( _recursive == true && json_is_object( current ) == true && json_is_object( value ) == true )
+            {
+                if( __json_object_update( current, value, _recursive, _mode ) == -1 )
                 {
                     return -1;
                 }
@@ -331,14 +341,14 @@ namespace jpp
         {
             json_t * j = ::json_object_getn( _object, key, key_size );
 
-            if( json_is_object( j ) && json_is_object( value ) && _recursive == true )
+            if( json_is_object( j ) == true && json_is_object( value ) == true && _recursive == true )
             {
                 if( __json_object_update_with_array( j, value, _recursive ) == -1 )
                 {
                     return -1;
                 }
             }
-            else if( json_is_array( j ) && json_is_array( value ) )
+            else if( json_is_array( j ) == true && json_is_array( value ) == true )
             {
                 if( ::json_array_extend( j, value ) == -1 )
                 {
@@ -399,42 +409,45 @@ namespace jpp
 
         switch( _mode )
         {
+        // Jansson's update_existing and update_missing ignore individual write failures.
         case merge_mode_e::update:
+        case merge_mode_e::existing:
+        case merge_mode_e::missing:
             {
-                if( !json_is_object( jb ) || !json_is_object( jm ) )
+                if( json_is_object( jb ) == false )
                 {
                     successful = false;
                     break;
                 }
 
-                if( __json_object_update( jb, jm, _recursive ) == -1 )
+                if( json_is_object( jm ) == false )
+                {
+                    successful = false;
+                    break;
+                }
+
+                jpp_bool_t recursive = _mode == merge_mode_e::update && _recursive == true;
+
+                if( __json_object_update( jb, jm, recursive, _mode ) == -1 )
                 {
                     successful = false;
                 }
             }break;
         case merge_mode_e::update_with_array:
             {
-                if( !json_is_object( jb ) || !json_is_object( jm ) )
+                if( json_is_object( jb ) == false )
+                {
+                    successful = false;
+                    break;
+                }
+
+                if( json_is_object( jm ) == false )
                 {
                     successful = false;
                     break;
                 }
 
                 if( __json_object_update_with_array( jb, jm, _recursive ) == -1 )
-                {
-                    successful = false;
-                }
-            }break;
-        case merge_mode_e::existing:
-            {
-                if( ::json_object_update_existing( jb, jm ) == -1 )
-                {
-                    successful = false;
-                }
-            }break;
-        case merge_mode_e::missing:
-            {
-                if( ::json_object_update_missing( jb, jm ) == -1 )
                 {
                     successful = false;
                 }
