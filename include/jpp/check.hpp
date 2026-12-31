@@ -24,15 +24,8 @@ namespace jpp
         bool operator()( json_t * _j, jpp_uint64_t * _value ) const;
         bool operator()( json_t * _j, jpp_float_t * _value ) const;
         bool operator()( json_t * _j, jpp_double_t * _value ) const;
+        bool operator()( json_t * _j, char * _value ) const;
         bool operator()( json_t * _j, const char ** _value ) const;
-
-        template<size_t I>
-        bool operator()( json_t * _j, char * _value[I] ) const
-        {
-            bool result = this->operator ()( _j, (const char *)_value );
-
-            return result;
-        }
 
         template<class T>
         bool operator()( json_t * _j, T * _value ) const;

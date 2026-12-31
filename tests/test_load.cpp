@@ -285,6 +285,57 @@ static jpp::jpp_bool_t jpp_test_merge_self_reference()
     return true;
 }
 //////////////////////////////////////////////////////////////////////////
+static jpp::jpp_bool_t jpp_test_char()
+{
+    jpp::object root = jpp::make_object();
+    jpp::check_object_internal check;
+
+    jpp::object letter = root.emplace( "letter", 'A' );
+    json_t * letter_ptr = letter.ptr();
+
+    char ch;
+    if( check( letter_ptr, &ch ) == false )
+    {
+        return false;
+    }
+
+    ch = root["letter"];
+
+    if( ch != 'A' )
+    {
+        return false;
+    }
+
+    char input[] = "abc";
+    jpp::object text = root.emplace( "text", input );
+
+    bool equal = text == input;
+
+    if( equal == false )
+    {
+        return false;
+    }
+
+    char buffer[] = "default";
+    char * fallback = buffer;
+
+    const char * value = root.get( "text", fallback );
+
+    if( std::strcmp( value, input ) != 0 )
+    {
+        return false;
+    }
+
+    const char * missing = root.get( "missing", fallback );
+
+    if( missing != fallback )
+    {
+        return false;
+    }
+
+    return true;
+}
+//////////////////////////////////////////////////////////////////////////
 static jpp::jpp_bool_t jpp_test_comparison()
 {
     jpp::object value = jpp::make_integer( 1 );
@@ -565,6 +616,12 @@ int main(int argc, char* argv[])
     if( jpp_test_merge_self_reference() == false )
     {
         fprintf( stderr, "jpp_test_merge_self_reference failed\n" );
+        return EXIT_FAILURE;
+    }
+
+    if( jpp_test_char() == false )
+    {
+        fprintf( stderr, "jpp_test_char failed\n" );
         return EXIT_FAILURE;
     }
 

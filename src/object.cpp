@@ -44,6 +44,13 @@ namespace jpp
         return successful;
     }
     //////////////////////////////////////////////////////////////////////////
+    jpp_bool_t object::operator == ( char * _value ) const
+    {
+        const char * value = _value;
+
+        return this->operator == ( value );
+    }
+    //////////////////////////////////////////////////////////////////////////
     jpp_bool_t object::operator == ( const char * _value ) const
     {
         if( _value == nullptr || json_is_string( m_object ) == false )
@@ -167,6 +174,11 @@ namespace jpp
         json_t * j = json_object_get( m_object, _key );
 
         return jpp::extract_safe( j );
+    }
+    //////////////////////////////////////////////////////////////////////////
+    const char * object::get( const char * _key, char * _default ) const
+    {
+        return this->get<const char *>( _key, _default );
     }
     //////////////////////////////////////////////////////////////////////////
     const char * object::get( const char * _key, const char * _default ) const

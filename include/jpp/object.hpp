@@ -84,6 +84,7 @@ namespace jpp
         jpp::extract_safe get( const char * _key ) const;
 
     public:
+        const char * get( const char * _key, char * _default ) const;
         const char * get( const char * _key, const char * _default ) const;
 
         template<class T>
@@ -187,6 +188,7 @@ namespace jpp
 
     public:
         jpp_bool_t operator == ( const jpp::object & _value ) const;
+        jpp_bool_t operator == ( char * _value ) const;
         jpp_bool_t operator == ( const char * _value ) const;
 
         template<class T>
@@ -203,7 +205,7 @@ namespace jpp
         template<class T, class = std::enable_if_t<std::is_base_of_v<jpp::base, T> == false>>
         jpp_bool_t operator != ( const T & _value ) const
         {
-            return !this->operator ==( _value );
+            return !this->operator == ( _value );
         }
 
         template<class T, class = std::enable_if_t<std::is_base_of_v<jpp::base, T> == false>>

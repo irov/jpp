@@ -27,12 +27,6 @@ namespace jpp
         void operator()( json_t * _j, char * _value ) const;
         void operator()( json_t * _j, const char ** _value ) const;
 
-        template<size_t I>
-        void operator()( json_t * _j, char * _value[I] ) const
-        {
-            this->operator ()( _j, (const char *)_value );
-        }
-
         template<class T>
         void operator()( json_t * _j, T * _value ) const;
 

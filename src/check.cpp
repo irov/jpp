@@ -82,6 +82,13 @@ namespace jpp
         return json_is_number( _j );
     }
     //////////////////////////////////////////////////////////////////////////
+    bool check_object_internal::operator()( json_t * _j, char * _value ) const
+    {
+        JPP_UNUSED( _value );
+
+        return json_is_string( _j );
+    }
+    //////////////////////////////////////////////////////////////////////////
     bool check_object_internal::operator()( json_t * _j, const char ** ) const
     {
         return json_is_string( _j );
