@@ -19,7 +19,7 @@ namespace jpp
 
 	public:
 		template<class T>
-		operator T ()
+		operator T () const
 		{
             T value;
             jpp::cast_object_internal()(m_j, &value);

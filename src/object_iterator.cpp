@@ -53,14 +53,6 @@ namespace jpp
         return tmp;
     }
     //////////////////////////////////////////////////////////////////////////
-    object_iterator_pair object_iterator::operator -> () const
-    {
-        const char * it_key = json_object_iter_key( m_iter );
-        json_t * it_value = json_object_iter_value( m_iter );
-
-        return {it_key, jpp::object( it_value )};
-    }
-    //////////////////////////////////////////////////////////////////////////
     object_iterator_pair object_iterator::operator * () const
     {
         const char * it_key = json_object_iter_key( m_iter );

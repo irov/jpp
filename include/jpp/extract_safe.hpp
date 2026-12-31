@@ -19,7 +19,7 @@ namespace jpp
 
 	public:
 		template<class T>
-		operator T ()
+		operator T () const
 		{
 			if( m_j == nullptr )
 			{

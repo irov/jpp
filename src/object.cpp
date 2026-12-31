@@ -1,5 +1,6 @@
 #include "jpp/object.hpp"
 
+#include "jpp/conversion.hpp"
 #include "jpp/stdstr.hpp"
 #include "jpp/assert.hpp"
 
@@ -13,6 +14,27 @@ namespace jpp
         static jpp::object o( detail::invalid );
 
         return o;
+    }
+    //////////////////////////////////////////////////////////////////////////
+    const jpp::object & object::operator = ( const jpp::extract & _value )
+    {
+        *this = jpp::object( _value );
+
+        return *this;
+    }
+    //////////////////////////////////////////////////////////////////////////
+    const jpp::object & object::operator = ( const jpp::extract_safe & _value )
+    {
+        *this = jpp::object( _value );
+
+        return *this;
+    }
+    //////////////////////////////////////////////////////////////////////////
+    const jpp::object & object::operator = ( const jpp::conversion & _value )
+    {
+        *this = jpp::object( _value );
+
+        return *this;
     }
     //////////////////////////////////////////////////////////////////////////
     jpp_bool_t object::operator == ( const jpp::object & _value ) const

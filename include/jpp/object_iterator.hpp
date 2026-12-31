@@ -34,7 +34,6 @@ namespace jpp
         object_iterator & operator ++ ();
         object_iterator operator ++ ( int );
 
-        object_iterator_pair operator -> () const;
         object_iterator_pair operator * () const;
         jpp_size_t key_size() const;
 

@@ -1,10 +1,9 @@
 #pragma once
 
-#include "jpp/types.hpp"
+#include "jpp/object.hpp"
 
 namespace jpp
 {
-    class object;
     class array;
 
     class conversion
@@ -18,7 +17,10 @@ namespace jpp
         operator jpp::array() const;
         operator jpp::object() const;
 
+    public:
+        const jpp::object * operator -> () const;
+
     protected:
-        json_t * m_obj;
+        jpp::object m_obj;
     };
 }

@@ -205,6 +205,14 @@ static jpp::jpp_bool_t jpp_test_move_assignment()
             return false;
         }
 
+        child = a["child"];
+        a = a.get( "child" );
+
+        if( a != child )
+        {
+            return false;
+        }
+
         a.reset();
     }
 
@@ -245,13 +253,39 @@ static jpp::jpp_bool_t jpp_test_merge_copy_fail_cleanup()
     return musage == begin_musage;
 }
 //////////////////////////////////////////////////////////////////////////
-static jpp::jpp_bool_t jpp_test_compare_non_string()
+static jpp::jpp_bool_t jpp_test_comparison()
 {
     jpp::object value = jpp::make_integer( 1 );
 
     const char * text = "1";
 
-    return (value == text) == false;
+    if( value == text )
+    {
+        return false;
+    }
+
+    jpp::array items = jpp::make_tuple( text );
+    jpp::array_iterator it = jpp::begin( items );
+
+    if( it->is_type_string() == false )
+    {
+        return false;
+    }
+
+    value = *it;
+    items.reset();
+
+    if( value != text )
+    {
+        return false;
+    }
+
+    if( text != value )
+    {
+        return false;
+    }
+
+    return true;
 }
 //////////////////////////////////////////////////////////////////////////
 static int jpp_test_dump_callback( const char * _buffer, jpp::jpp_size_t _size, void * _ud )
@@ -360,7 +394,7 @@ static jpp::jpp_bool_t jpp_test_dump_modes()
         return false;
     }
 
-    if( (int32_t)pair.value != 7 )
+    if( pair.value != 7 )
     {
         return false;
     }
@@ -496,9 +530,9 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
-    if( jpp_test_compare_non_string() == false )
+    if( jpp_test_comparison() == false )
     {
-        fprintf( stderr, "jpp_test_compare_non_string failed\n" );
+        fprintf( stderr, "jpp_test_comparison failed\n" );
         return EXIT_FAILURE;
     }
 

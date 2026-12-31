@@ -16,6 +16,7 @@ namespace jpp
 {
     //////////////////////////////////////////////////////////////////////////
     class object;
+    class conversion;
     //////////////////////////////////////////////////////////////////////////
     template<class T>
     struct check_object_extern
@@ -170,6 +171,10 @@ namespace jpp
         }
 
     public:
+        const object & operator = ( const jpp::extract & _value );
+        const object & operator = ( const jpp::extract_safe & _value );
+        const object & operator = ( const jpp::conversion & _value );
+
         template<class T>
         const object & operator = ( const T & _value )
         {
@@ -193,6 +198,18 @@ namespace jpp
             jpp_bool_t successful = (value == _value);
 
             return successful;
+        }
+
+        template<class T, class = std::enable_if_t<std::is_base_of_v<jpp::base, T> == false>>
+        jpp_bool_t operator != ( const T & _value ) const
+        {
+            return !this->operator ==( _value );
+        }
+
+        template<class T, class = std::enable_if_t<std::is_base_of_v<jpp::base, T> == false>>
+        friend jpp_bool_t operator != ( const T & _value, const jpp::object & _object )
+        {
+            return _object != _value;
         }
 
     public:
