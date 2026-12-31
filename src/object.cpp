@@ -42,6 +42,7 @@ namespace jpp
     jpp::object object::get_or_create( const char * _key, const std::function<jpp::object()> & _creator )
     {
         jpp::object o;
+
         if( this->exist( _key, &o ) == true )
         {
             return o;
@@ -49,9 +50,10 @@ namespace jpp
 
         jpp::object new_o = _creator();
 
-        json_t* j = new_o.ptr();
-
-        this->set_( _key, j );
+        if( this->set( _key, new_o ) == false )
+        {
+            return jpp::object( detail::invalid );
+        }
 
         return new_o;
     }
@@ -104,11 +106,12 @@ namespace jpp
         JPP_ASSERT( json_is_object( jb ) == true );
 
         const char * key;
+        size_t key_size;
         json_t * value;
 
-        json_object_foreach( jb, key, value )
+        json_object_keylen_foreach( jb, key, key_size, value )
         {
-            json_t * j = json_object_get( m_object, key );
+            json_t * j = json_object_getn( m_object, key, key_size );
 
             if( j == nullptr )
             {

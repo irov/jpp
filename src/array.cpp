@@ -13,17 +13,15 @@ namespace jpp
         JPP_ASSERT( m_object == nullptr || json_is_array( m_object ) == true );
     }
     //////////////////////////////////////////////////////////////////////////
-    array::array( const jpp::object & _obj, jpp::borrowed_t )
-        : base( _obj.ptr(), detail::borrowed )
+    array::array( const jpp::object & _obj, jpp::borrowed_t _borrowed )
+        : array( _obj )
     {
-        JPP_ASSERT( m_object == nullptr || json_is_array( m_object ) == true );
+        JPP_UNUSED( _borrowed );
     }
     //////////////////////////////////////////////////////////////////////////
     array::array( jpp::object && _obj )
-        : base( _obj.ptr(), detail::borrowed )
+        : base( _obj.pop(), detail::borrowed )
     {
-        _obj.reset();
-
         JPP_ASSERT( m_object == nullptr || json_is_array( m_object ) == true );
     }
     //////////////////////////////////////////////////////////////////////////

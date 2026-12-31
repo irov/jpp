@@ -295,11 +295,12 @@ namespace jpp
     static int __json_object_update( json_t * _object, json_t * _other, jpp_bool_t _recursive )
     {
         const char * key;
+        size_t key_size;
         json_t * value;
 
-        json_object_foreach( _other, key, value )
+        json_object_keylen_foreach( _other, key, key_size, value )
         {
-            json_t * j = ::json_object_get( _object, key );
+            json_t * j = ::json_object_getn( _object, key, key_size );
 
             if( json_is_object( j ) && json_is_object( value ) && _recursive == true )
             {
@@ -310,7 +311,7 @@ namespace jpp
             }
             else
             {
-                if( ::json_object_set_nocheck( _object, key, value ) == -1 )
+                if( ::json_object_setn_nocheck( _object, key, key_size, value ) == -1 )
                 {
                     return -1;
                 }
@@ -323,11 +324,12 @@ namespace jpp
     static int __json_object_update_with_array( json_t * _object, json_t * _other, jpp_bool_t _recursive )
     {
         const char * key;
+        size_t key_size;
         json_t * value;
 
-        json_object_foreach( _other, key, value )
+        json_object_keylen_foreach( _other, key, key_size, value )
         {
-            json_t * j = ::json_object_get( _object, key );
+            json_t * j = ::json_object_getn( _object, key, key_size );
 
             if( json_is_object( j ) && json_is_object( value ) && _recursive == true )
             {
@@ -345,7 +347,7 @@ namespace jpp
             }
             else
             {
-                if( ::json_object_set_nocheck( _object, key, value ) == -1 )
+                if( ::json_object_setn_nocheck( _object, key, key_size, value ) == -1 )
                 {
                     return -1;
                 }

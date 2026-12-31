@@ -3,6 +3,7 @@
 #include "jpp/base.hpp"
 #include "jpp/array.hpp"
 #include "jpp/object_iterator.hpp"
+#include "jpp/array_iterator.hpp"
 
 namespace jpp
 {

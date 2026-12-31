@@ -42,9 +42,8 @@ namespace jpp
     }
     //////////////////////////////////////////////////////////////////////////
     base::base( jpp::base && _base )
-        : base( _base.ptr(), detail::borrowed )
+        : base( _base.pop(), detail::borrowed )
     {
-        _base.reset();
     }
     //////////////////////////////////////////////////////////////////////////
     const jpp::base & base::operator = ( jpp_nullptr_t )
@@ -104,9 +103,7 @@ namespace jpp
             json_decref( m_object );
         }
 
-        m_object = _base.ptr();
-
-        _base.reset();
+        m_object = _base.pop();
 
         return *this;
     }
@@ -149,7 +146,7 @@ namespace jpp
     //////////////////////////////////////////////////////////////////////////
     void base::reset()
     {
-        m_object = nullptr;
+        this->reset_( nullptr );
     }
     //////////////////////////////////////////////////////////////////////////
     jpp_bool_t base::operator == ( jpp_nullptr_t ) const

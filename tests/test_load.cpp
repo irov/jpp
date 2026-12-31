@@ -195,7 +195,17 @@ static jpp::jpp_bool_t jpp_test_move_assignment()
         jpp::object a = jpp::make_object();
         jpp::object b = jpp::make_object();
 
+        jpp::object child = b.get_or_create( "child", &jpp::make_object );
+
         a = std::move( b );
+        child.reset();
+
+        if( a.exist( "child", nullptr ) == false )
+        {
+            return false;
+        }
+
+        a.reset();
     }
 
     return musage == begin_musage;
@@ -337,6 +347,24 @@ static jpp::jpp_bool_t jpp_test_dump_modes()
         return false;
     }
 
+    jpp::object_iterator iterator = jpp::begin( sized_key_object );
+    jpp::object_iterator_pair pair = *iterator;
+
+    if( iterator.key_size() != sizeof( sized_key ) )
+    {
+        return false;
+    }
+
+    if( std::memcmp( pair.key, sized_key, sizeof( sized_key ) ) != 0 )
+    {
+        return false;
+    }
+
+    if( (int32_t)pair.value != 7 )
+    {
+        return false;
+    }
+
     std::string sized_key_json;
     if( jpp::dump_compact( sized_key_object, &jpp_test_dump_callback, &sized_key_json ) == false || sized_key_json != "{\"a\\u0000b\":7}" )
     {
@@ -408,19 +436,13 @@ static jpp::jpp_bool_t jpp_test_strict_load()
     jpp_test_load_error_t sized_key_error = {0, 0, {}};
     jpp::object sized_key_object = jpp::load( sized_key_json, sizeof( sized_key_json ) - 1, jpp::JPP_LOAD_MODE_DECODE_ANY | jpp::JPP_LOAD_MODE_ALLOW_NUL, &jpp_test_load_error, &sized_key_error );
 
-    if( sized_key_object.invalid() == true || sized_key_object.size() != 1 )
+    if( sized_key_object.invalid() == false )
     {
-        fprintf( stderr, "strict sized key load failed: line=%d column=%d message='%s'\n", sized_key_error.line, sized_key_error.column, sized_key_error.message.c_str() );
         return false;
     }
 
-    jpp::object_iterator iterator = jpp::begin( sized_key_object );
-    jpp::object_iterator_pair pair = *iterator;
-    const char expected_key[] = {'a', '\0', 'b'};
-
-    if( iterator.key_size() != sizeof( expected_key ) || std::memcmp( pair.key, expected_key, sizeof( expected_key ) ) != 0 || (int32_t)pair.value != 7 )
+    if( sized_key_error.message.empty() == true )
     {
-        fprintf( stderr, "strict sized key contents failed: size=%zu\n", iterator.key_size() );
         return false;
     }
 

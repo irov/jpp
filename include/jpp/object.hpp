@@ -74,11 +74,9 @@ namespace jpp
                 return jpp::object( j );
             }
 
-            json_t * j_default = jpp::cast_object_internal()(_default);
+            jpp::object value = this->emplace( _key, _default );
 
-            this->set_( _key, j_default );
-
-            return jpp::object( j_default );
+            return value;
         }
 
     public:
@@ -143,7 +141,10 @@ namespace jpp
         {
             json_t * j = jpp::cast_object_internal()(_value);
 
-            this->set_( _key, j );
+            if( this->set_( _key, j ) == false )
+            {
+                return jpp::object( detail::invalid );
+            }
 
             return jpp::object( j );
         }
@@ -160,9 +161,6 @@ namespace jpp
         jpp::object get_or_create( const char * _key, const std::function<jpp::object()> & _creator );
 
     public:
-        template<class K>
-        jpp::object get_or_create( const K & _key, const std::function<jpp::object()> & _creator ) = delete;
-
         template<class K, typename std::enable_if<jpp::mpl::has_c_str<K>::value, K>::type * = nullptr>
         jpp::object get_or_create( const K & _key, const std::function<jpp::object()> & _creator )
         {
